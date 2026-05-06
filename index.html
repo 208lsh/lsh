@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李苏航 - 全栈开发工程师 / AI应用开发工程师</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #3b82f6;
+            --accent: #06b6d4;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --gradient-start: #2563eb;
+            --gradient-end: #06b6d4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdfa 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.3);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, 20px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            border: 4px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header-info .title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-item svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Education */
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .education-item:last-child {
+            border-bottom: none;
+        }
+
+        .edu-left h3 {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .edu-left .school {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .edu-right {
+            text-align: right;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .gpa-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .honors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .honor-tag {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .skill-category h4 {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--bg-light);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .skill-tag.highlight {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border: none;
+        }
+
+        /* Projects */
+        .project-card {
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-left-color: var(--accent);
+            background: linear-gradient(90deg, #f0f9ff, transparent);
+        }
+
+        .project-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .project-date {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .project-desc li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .project-desc li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Experience */
+        .experience-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .exp-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+        }
+
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-card);
+            border-radius: 30px;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .link-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .link-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-info h1 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+            
+            .education-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .edu-right {
+                text-align: left;
+            }
+            
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .header {
+                box-shadow: none;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        .card:nth-child(4) { animation-delay: 0.3s; }
+        .card:nth-child(5) { animation-delay: 0.4s; }
+        .card:nth-child(6) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="avatar">李</div>
+                <div class="header-info">
+                    <h1>李苏航</h1>
+                    <p class="title">全栈开发工程师 / AI应用开发工程师 / 前端开发工程师</p>
+                    <div class="contact-info">
+                        <span class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            15724371311
+                        </span>
+                        <span class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            3436813194@qq.com
+                        </span>
+                        <span class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                            github.com/xxx
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Education -->
+        <section class="card">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+                教育背景
+            </h2>
+            <div class="education-item">
+                <div class="edu-left">
+                    <h3>大连东软信息学院</h3>
+                    <p class="school">计算机科学与技术专业 · 本科</p>
+                    <span class="gpa-badge">GPA 3.6/4.0 · 专业排名前15%</span>
+                    <div class="honors">
+                        <span class="honor-tag">校级二等奖学金 (2022-2023)</span>
+                        <span class="honor-tag">三等奖学金 (2023-2024)</span>
+                        <span class="honor-tag">优秀学生干部</span>
+                        <span class="honor-tag">创新创业先进个人</span>
+                    </div>
+                </div>
+                <div class="edu-right">
+                    <p>2021.09 - 2025.06</p>
+                </div>
+            </div>
+            <div style="margin-top: 1rem; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    <strong>核心课程：</strong>数据结构、Java/Python/C语言、数据库、计算机网络、OpenHarmony开发、互联网应用开发技术、高级网页设计、Web架构
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="card">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                专业技能
+            </h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>🎨 前端开发</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML5/CSS3</span>
+                        <span class="skill-tag">JavaScript/TypeScript</span>
+                        <span class="skill-tag">ES6</span>
+                        <span class="skill-tag">Vue3 + Pinia</span>
+                        <span class="skill-tag">ElementPlus/Vant</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Electron</span>
+                        <span class="skill-tag">Uniapp</span>
+                        <span class="skill-tag">Nuxt</span>
+                        <span class="skill-tag highlight">数据可视化</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>📊 数据可视化</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight">ECharts</span>
+                        <span class="skill-tag highlight">DataV</span>
+                        <span class="skill-tag highlight">G6</span>
+                        <span class="skill-tag highlight">D3.js</span>
+                        <span class="skill-tag highlight">Three.js</span>
+                        <span class="skill-tag">Mermaid</span>
+                        <span class="skill-tag">SVG</span>
+                        <span class="skill-tag">Canvas</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>🤖 AI与知识库</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight">LangChain</span>
+                        <span class="skill-tag highlight">RAG知识库</span>
+                        <span class="skill-tag">CodeBuddy</span>
+                        <span class="skill-tag">Trae</span>
+                        <span class="skill-tag">Claude Code</span>
+                        <span class="skill-tag">Skill</span>
+                        <span class="skill-tag">MCP</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>⚙️ 后端与数据库</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">MyBatis/MyBatis-Plus</span>
+                        <span class="skill-tag">Koa2</span>
+                        <span class="skill-tag">Express</span>
+                        <span class="skill-tag">REST API</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Redis</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>📱 移动端开发</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight">OpenHarmony (鸿蒙)</span>
+                        <span class="skill-tag">ArkTS</span>
+                        <span class="skill-tag">Android (Java)</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>🛠️ 工程化与工具</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub/Gitee</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">json-server</span>
+                        <span class="skill-tag">MySQL Workbench</span>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem; padding: 1rem; background: linear-gradient(135deg, #eff6ff, #f0fdfa); border-radius: 8px; border-left: 4px solid var(--accent);">
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    <strong>💡 软实力：</strong>极强的学习能力与新技术接受能力，能够快速上手LangChain、知识库等前沿技术；日常通过AI工具辅助开发，关注AI工程化与可视化最佳实践。
+                </p>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="card">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                项目经历
+            </h2>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <h3 class="project-title">智能知识库问答助手</h3>
+                    <span class="project-date">2024.09 - 至今</span>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">LangChain</span>
+                    <span class="tech-tag">Koa2</span>
+                    <span class="tech-tag">MySQL</span>
+                    <span class="tech-tag">Redis</span>
+                    <span class="tech-tag">Vue3</span>
+                    <span class="tech-tag">G6</span>
+                    <span class="tech-tag">Three.js</span>
+                </div>
+                <ul class="project-desc">
+                    <li>基于LangChain搭建RAG知识库，支持文档上传、切片、向量检索，集成大模型实现智能问答</li>
+                    <li>后端Koa2提供RESTful API，Redis缓存高频问答，大幅提升响应速度</li>
+                    <li>可视化亮点：使用G6绘制知识图谱，Three.js构建3D节点关系图，直观展示文档关联</li>
+                    <li>使用json-server模拟早期API原型，加速前后端联调</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3 class="project-title">智慧校园数据大屏系统</h3>
+                    <span class="project-date">2024.07 - 2024.10</span>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Spring Boot</span>
+                    <span class="tech-tag">MyBatis-Plus</span>
+                    <span class="tech-tag">MySQL</span>
+                    <span class="tech-tag">Redis</span>
+                    <span class="tech-tag">Vue3</span>
+                    <span class="tech-tag">ECharts</span>
+                    <span class="tech-tag">DataV</span>
+                    <span class="tech-tag">G6</span>
+                    <span class="tech-tag">D3.js</span>
+                </div>
+                <ul class="project-desc">
+                    <li>后端Spring Boot + MyBatis-Plus开发数据API，Redis缓存热点数据，提升系统性能</li>
+                    <li>搭建数据大屏，集成多种可视化库：ECharts（实时人流量折线图）、DataV（边框/数字翻牌器）、G6（设备拓扑图）、D3.js（自定义关系网络图）</li>
+                    <li>使用MySQL Workbench进行数据库设计；json-server模拟设备数据源进行前期开发</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3 class="project-title">京东电商网站仿制 + 小程序版</h3>
+                    <span class="project-date">2024.02 - 2024.04</span>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Vue3</span>
+                    <span class="tech-tag">Pinia</span>
+                    <span class="tech-tag">TypeScript</span>
+                    <span class="tech-tag">ElementPlus</span>
+                    <span class="tech-tag">Vant</span>
+                    <span class="tech-tag">Uniapp</span>
+                    <span class="tech-tag">Nuxt</span>
+                    <span class="tech-tag">Canvas</span>
+                    <span class="tech-tag">SVG</span>
+                </div>
+                <ul class="project-desc">
+                    <li>仿制京东PC/移动端网页，使用Uniapp跨端开发微信小程序，复用核心代码</li>
+                    <li>数据可视化：Canvas绘制商品热度雷达图，SVG实现优惠券进度条动画</li>
+                    <li>使用json-server搭建mock API，独立完成前后端数据模拟</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3 class="project-title">OpenHarmony智能备忘录</h3>
+                    <span class="project-date">2024.03 - 2024.06</span>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">OpenHarmony</span>
+                    <span class="tech-tag">ArkTS</span>
+                    <span class="tech-tag">Canvas</span>
+                    <span class="tech-tag">DevEco Studio</span>
+                </div>
+                <ul class="project-desc">
+                    <li>采用ArkTS声明式开发范式构建鸿蒙原生应用，实现备忘录增删改查、分类标签及定时提醒</li>
+                    <li>集成Canvas手写涂鸦功能，用户可为笔记添加手绘示意图</li>
+                    <li>获得课程优秀设计奖，展示了鸿蒙开发与图形绘制能力</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Other Experience -->
+        <section class="card">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 16v-4M12 8h.01"></path>
+                </svg>
+                其他实践与成果
+            </h2>
+            <div class="experience-item">
+                <h3 class="exp-title">📚 班级学习委员</h3>
+                <p class="exp-desc">组织编程小组，班级专业通过率提升至98%，多次获得优秀学生干部称号</p>
+            </div>
+            <div class="experience-item">
+                <h3 class="exp-title">🚀 SOVO大学生创业中心成员</h3>
+                <p class="exp-desc">参与项目孵化，组织AI编程讲座，培养创新创业思维</p>
+            </div>
+            <div class="experience-item">
+                <h3 class="exp-title">💻 个人开源</h3>
+                <p class="exp-desc">GitHub上维护"AI-tools"仓库，收录LangChain代码片段、json-server配置模板及MCP示例</p>
+            </div>
+            <div class="experience-item">
+                <h3 class="exp-title">📖 持续学习</h3>
+                <p class="exp-desc">每周跟进AI工程化/前端可视化动态，关注数据可视化最佳实践</p>
+            </div>
+        </section>
+
+        <!-- Self Evaluation -->
+        <section class="card">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                自我评价
+            </h2>
+            <div style="padding: 1.5rem; background: linear-gradient(135deg, #f8fafc, #f0fdfa); border-radius: 12px;">
+                <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.8;">
+                    大连东软信息学院科班出身，具备扎实的<strong>全栈开发能力</strong>与强烈的技术热情。前端方面熟练使用Vue/React/Uniapp，擅长<strong>数据大屏及数据可视化</strong>（ECharts/DataV/G6/D3/Three.js/Mermaid/SVG/Canvas）的集成应用。AI方向能基于<strong>LangChain</strong>快速搭建知识库，并利用CodeBuddy等AI工具提升开发效率。后端掌握Spring Boot + MyBatis + Redis，熟悉Koa2及Mock方案（json-server）。对新事物接受能力极强，乐于探索前沿技术并落地。善于团队协作与错误调试，致力于成为<strong>懂业务、能落地的全栈+AI工程师</strong>。
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;">感谢您的阅读</p>
+            <div class="links">
+                <a href="https://github.com/xxx" class="link-item" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    GitHub
+                </a>
+                <a href="mailto:3436813194@qq.com" class="link-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    联系我
+                </a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 0.85rem;">
+                © 2025 李苏航 · 个人简历
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
